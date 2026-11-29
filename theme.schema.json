@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "source": {
+      "description": "Yazi flavor file: an https:// URL or a file shipped in the theme",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

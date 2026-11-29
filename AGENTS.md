@@ -41,6 +41,11 @@ Changes go through OpenSpec: `/opsx:propose`, `/opsx:apply`,
 - Writes the flavor `flavors/themectl.yazi/flavor.toml` in yazi's config
   folder. The user sets once in `theme.toml`:
   `[flavor] dark = "themectl"` and `light = "themectl"`.
-- Theme section: `yazi = { url = "<flavor.toml url>" }`, fetched with
-  `asset(url)`. Without a section, build the flavor from the palette.
+- Theme section: `yazi = { source = "<url or file>" }`: an `https://` URL
+  or a file shipped in the theme, copied unchanged. Without `source`, build
+  a small flavor from the palette.
+- A failed download falls back to the palette with a warning. A file that
+  is not in the theme fails the plugin.
+- The palette flavor does not use `selection`: some themes set it to the
+  foreground color.
 - Applies on the next yazi start; no reload.
